@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تسجيل الدخول</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2d3748;
+        }
+        
+        .container {
+            text-align: center;
+            color: white;
+        }
+        
+        .container h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .container p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background-color: white;
+            color: #667eea;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner"></div>
+        <h1>مرحباً بك</h1>
+        <p>جاري تحريك البيانات...</p>
+        <p style="font-size: 14px; opacity: 0.8;">سيتم تحويلك إلى الصفحة المناسبة</p>
+    </div>
+
+    <script>
+        // التحقق من حالة تسجيل الدخول
+        fetch('api/me.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // المستخدم مسجل دخول، توجيه إلى لوحة التحكم
+                    window.location.href = 'dashboard.php';
+                } else {
+                    // المستخدم غير مسجل دخول، توجيه إلى صفحة الدخول
+                    window.location.href = 'login.html';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                // في حالة الخطأ، توجيه إلى صفحة الدخول
+                window.location.href = 'login.html';
+            });
+    </script>
+</body>
+</html>

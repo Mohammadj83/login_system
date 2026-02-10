@@ -1,0 +1,28 @@
+# إعادة توجيه التطبيق
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # منع الوصول المباشر إلى ملفات PHP معينة
+    RewriteRule ^config\.php$ - [F]
+    RewriteRule ^protect\.php$ - [F]
+    
+    # إعادة توجيه جميع الطلبات إلى index.php أو الملف المطلوب
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+</IfModule>
+
+# منع عرض قائمة الملفات
+Options -Indexes
+
+# زيادة حد الوقت
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value default_charset "UTF-8"
+</IfModule>
+
+# منع الوصول إلى ملفات git
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
